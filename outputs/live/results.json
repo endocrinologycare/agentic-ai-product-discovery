@@ -1,0 +1,576 @@
+{
+  "run": "Live Azure OpenAI run",
+  "business_requirement": {
+    "business_problem": "Organisations spend significant time analyzing business problems, identifying users, generating product ideas, prioritizing features, and preparing product proposals.",
+    "industry": "Technology Consulting",
+    "objective": "Accelerate product discovery and improve the consistency of product-planning decisions.",
+    "constraints": "The system must be affordable, easy to understand, and suitable for a small product-development team."
+  },
+  "discovery_report": {
+    "product_name": "Discovery Accelerator",
+    "problem_analysis": "Small product-development teams in technology consulting spend excessive time on repetitive discovery tasks (problem framing, user identification, idea generation, prioritization and proposal creation). Work is often ad hoc and inconsistently documented across engagements, causing duplicated effort, slow proposal cycles, unclear trade-offs, and low confidence in prioritization decisions. Teams need a lightweight, repeatable system that standardizes outputs and preserves decision rationale without heavy onboarding or customization.",
+    "product_idea": "A lightweight, opinionated web app that guides small consulting teams through a short, repeatable discovery flow: define problem, capture target users and assumptions, generate and group ideas, prioritize with transparent scoring, and plan quick validation experiments. It auto-compiles findings into a one-page, exportable proposal and records a decision trail. The product emphasizes minimal configuration, default best-practice templates, and integrations with common collaboration tools so teams can adopt it immediately.",
+    "value_proposition": "Speeds time-to-proposal and increases consistency of discovery outputs with minimal overhead. By enforcing a simple guided flow, standard templates and required rationale for prioritization, teams reduce duplicated work, make trade-offs defensible, and deliver client-ready proposals faster. Affordable pricing, low friction onboarding, and built-in integrations make the product practical for small consulting teams.",
+    "user_personas": [
+      {
+        "name": "Engagement Lead",
+        "role": "Manages client engagements and coordinates small cross-functional teams on short projects.",
+        "goals": [
+          "Deliver clear, client-ready proposals quickly",
+          "Ensure consistent quality and repeatability across multiple engagements",
+          "Reduce time spent redoing discovery work between projects"
+        ],
+        "pain_points": [
+          "Discovery outputs vary by team and are hard to compare",
+          "Preparing concise proposals for clients is time-consuming",
+          "Decisions and trade-offs are often undocumented, making approvals slow"
+        ]
+      },
+      {
+        "name": "Product Manager (Consulting)",
+        "role": "Runs discovery workshops, defines user problems, prioritizes features and plans validation experiments.",
+        "goals": [
+          "Rapidly capture and validate product hypotheses",
+          "Make prioritization decisions that are defensible to clients and stakeholders",
+          "Keep discovery lightweight so small teams can move to delivery"
+        ],
+        "pain_points": [
+          "No simple, repeatable way to capture assumptions and confidence",
+          "Prioritization feels subjective and rationale is lost",
+          "Onboarding new team members to discovery practices takes too long"
+        ]
+      }
+    ],
+    "core_features": [
+      {
+        "name": "Guided discovery flow",
+        "description": "Step-by-step workspace that walks teams through a minimal discovery checklist (problem statement, users, top assumptions, ideas, prioritization and experiments) with progress tracking and required fields to keep sessions focused.",
+        "priority": "High"
+      },
+      {
+        "name": "Template library",
+        "description": "Opinionated, reusable templates for problem framing, personas, hypothesis capture and one-page proposals — editable but intentionally simple to reduce setup time.",
+        "priority": "High"
+      },
+      {
+        "name": "Configurable prioritization engine",
+        "description": "Simple default scoring (impact, confidence, effort) with options for familiar frameworks (RICE, WSJF). Shows score breakdown and requires short rationale for each score to improve consistency.",
+        "priority": "High"
+      },
+      {
+        "name": "One-page proposal generator",
+        "description": "Auto-compiles discovery outputs into a concise, client-ready export (PDF or slide) that highlights problem, target users, top ideas, prioritized recommendation and next validation steps.",
+        "priority": "Medium"
+      },
+      {
+        "name": "Decision log & audit trail",
+        "description": "Records who made which decisions, the scores and rationale, and changes over time to support repeatable governance and easier handoffs between engagements.",
+        "priority": "Low"
+      }
+    ]
+  },
+  "tool_calls": [
+    {
+      "tool": "get_requirement_field",
+      "arguments": {
+        "field": "constraints"
+      },
+      "result": "The system must be affordable, easy to understand, and suitable for a small product-development team.",
+      "succeeded": true
+    },
+    {
+      "tool": "rank_features_by_value",
+      "arguments": {
+        "features": [
+          {
+            "name": "Guided discovery flow",
+            "impact": 5,
+            "effort": 4
+          },
+          {
+            "name": "Template library",
+            "impact": 4,
+            "effort": 2
+          },
+          {
+            "name": "Configurable prioritization engine",
+            "impact": 4,
+            "effort": 3
+          },
+          {
+            "name": "One-page proposal generator",
+            "impact": 3,
+            "effort": 4
+          },
+          {
+            "name": "Decision log & audit trail",
+            "impact": 4,
+            "effort": 3
+          }
+        ]
+      },
+      "result": "[{\"rank\": 1, \"name\": \"Template library\", \"value_score\": 2.0}, {\"rank\": 2, \"name\": \"Configurable prioritization engine\", \"value_score\": 1.33}, {\"rank\": 3, \"name\": \"Decision log & audit trail\", \"value_score\": 1.33}, {\"rank\": 4, \"name\": \"Guided discovery flow\", \"value_score\": 1.25}, {\"rank\": 5, \"name\": \"One-page proposal generator\", \"value_score\": 0.75}]",
+      "succeeded": true
+    },
+    {
+      "tool": "check_constraint_fit",
+      "arguments": {
+        "feature_description": "Template library: Opinionated, reusable templates for problem framing, personas, hypothesis capture and one-page proposals — editable but intentionally simple to reduce setup time."
+      },
+      "result": "{\"fits\": true, \"conflicts\": {}}",
+      "succeeded": true
+    }
+  ],
+  "final_plan": {
+    "clarified_requirements": [
+      "Provide a clear set of clarified functional requirements for the Discovery Accelerator first release focused on enabling small consulting teams to run lightweight, repeatable discovery sessions with minimal setup.",
+      "Define in-scope features for MVP (minimum viable product) and explicitly list out-of-scope items that can be deferred to later releases.",
+      "List constraints the plan must respect, including affordability, low onboarding friction, opinionated templates, minimal configuration, and integrations with common collaboration tools.",
+      "Ensure the prioritization engine includes default scoring (impact, confidence, effort) and supports at least one alternate framework (e.g., RICE) and requires short rationale for each score.",
+      "Ensure the product auto-generates a one-page exportable proposal (PDF/slide) from the discovery outputs, and stores decision logs and audit trails within the app, but limit complexity for v1.",
+      "Provide acceptance criteria for the in-scope features to make success measurable."
+    ],
+    "project_scope": {
+      "in_scope": [
+        "Guided discovery flow covering problem statement, users, assumptions, ideas, prioritization, and experiments with progress tracking and required rationale fields.",
+        "Template library with a small set (~5) of opinionated, editable templates for common discovery artifacts.",
+        "Configurable prioritization engine with default scoring (impact, confidence, effort), optional RICE support, and mandatory short rationale per score; score breakdown visible.",
+        "One-page proposal generator producing exportable PDF and slide (simple layout) based on captured outputs.",
+        "Decision log & audit trail capturing who made decisions, scores, rationales, and changes over time (basic version).",
+        "Integrations: lightweight connectors to export/share (copy link, export PDF, Google Drive/Slack integration basic)."
+      ],
+      "out_of_scope": [
+        "Deep customization of templates and heavy onboarding workflows.",
+        "Complex integrations like two-way sync with full project management tools or complex SSO/enterprise features for initial release.",
+        "Advanced prioritization frameworks beyond RICE/WSJF or customizable complex scoring formulas.",
+        "Extensive analytics/dashboarding across many engagements (aggregate reporting) for v1.",
+        "Full slide/presentation designer or extensive export templating."
+      ]
+    },
+    "constraints": [
+      "Product must remain affordable for small consulting teams — limit initial scope to minimize development cost.",
+      "Onboarding friction must be low: self-serve signup, minimal configuration, and in-app guidance; no heavy training required.",
+      "Opinionated defaults: provide templates and default scoring to encourage standardization — limit customization depth.",
+      "Fast time-to-value: teams should be able to complete a discovery flow and export a proposal within a single session (~1-2 hours).",
+      "Keep decision trail lightweight and readable: basic version records essential metadata without complex legal/audit compliance.",
+      "Support common collaboration tools at a basic integration level (export, Slack, Google Drive) rather than deep platform integrations."
+    ],
+    "prioritized_features": [
+      {
+        "rank": 1,
+        "name": "Guided discovery flow",
+        "description": "Step-by-step workspace that walks teams through a minimal discovery checklist (problem statement, users, top assumptions, ideas, prioritization and experiments) with progress tracking and required fields to keep sessions focused.",
+        "priority": "High",
+        "related_requirements": 4
+      },
+      {
+        "rank": 2,
+        "name": "Template library",
+        "description": "Opinionated, reusable templates for problem framing, personas, hypothesis capture and one-page proposals — editable but intentionally simple to reduce setup time.",
+        "priority": "High",
+        "related_requirements": 2
+      },
+      {
+        "rank": 3,
+        "name": "Configurable prioritization engine",
+        "description": "Simple default scoring (impact, confidence, effort) with options for familiar frameworks (RICE, WSJF). Shows score breakdown and requires short rationale for each score to improve consistency.",
+        "priority": "High",
+        "related_requirements": 1
+      },
+      {
+        "rank": 4,
+        "name": "One-page proposal generator",
+        "description": "Auto-compiles discovery outputs into a concise, client-ready export (PDF or slide) that highlights problem, target users, top ideas, prioritized recommendation and next validation steps.",
+        "priority": "Medium",
+        "related_requirements": 2
+      },
+      {
+        "rank": 5,
+        "name": "Decision log & audit trail",
+        "description": "Records who made which decisions, the scores and rationale, and changes over time to support repeatable governance and easier handoffs between engagements.",
+        "priority": "Low",
+        "related_requirements": 3
+      }
+    ],
+    "feasibility_assessment": [
+      {
+        "feature": "Guided discovery flow",
+        "feature_rank": 1,
+        "feasibility": "High",
+        "effort": "Medium",
+        "main_risk": "Scope creep and UX complexity—attempting to cover too many discovery approaches will bloat the flow and increase onboarding friction.",
+        "mitigation": "Keep the flow strictly minimal and modular: required core steps only, limit optional branches, test with small teams and iterate based on observed drop-off points."
+      },
+      {
+        "feature": "Template library",
+        "feature_rank": 2,
+        "feasibility": "High",
+        "effort": "Small",
+        "main_risk": "Over-customization—allowing deep template edits increases setup time and complexity.",
+        "mitigation": "Ship with opinionated, editable-but-simple templates; limit customization depth (e.g., rename fields, reorder blocks) and offer a small set of starter templates."
+      },
+      {
+        "feature": "Configurable prioritization engine",
+        "feature_rank": 3,
+        "feasibility": "Medium",
+        "effort": "Medium",
+        "main_risk": "Complexity in supporting multiple scoring frameworks and ensuring correct calculations and UX for rationales.",
+        "mitigation": "Support a short, fixed set of frameworks (default impact/confidence/effort + RICE and WSJF), provide clear UI patterns for entering scores and required short rationales, and validate formulas server-side."
+      },
+      {
+        "feature": "One-page proposal generator",
+        "feature_rank": 4,
+        "feasibility": "High",
+        "effort": "Medium",
+        "main_risk": "Export formatting variability across PDF/slide outputs and mapping discovery data to a concise one-page layout.",
+        "mitigation": "Limit output to one or two fixed proposal templates (PDF and slide), use established libraries for PDF/PPT generation, and restrict user customization to templated slots to reduce edge cases."
+      },
+      {
+        "feature": "Decision log & audit trail",
+        "feature_rank": 5,
+        "feasibility": "Medium",
+        "effort": "Medium",
+        "main_risk": "Potential to expand into full audit/enterprise compliance (versioning, retention, legal-grade logs) which increases complexity and cost.",
+        "mitigation": "Implement a lightweight decision log that records essential metadata (who, when, what changed, old/new values) with simple immutable entries and an exportable CSV/JSON; defer full compliance and enterprise audit features to later releases."
+      }
+    ],
+    "roadmap": [
+      {
+        "phase": "Phase 1 — Core discovery and templates",
+        "timeline": "Weeks 1–4",
+        "objective": "Ship a minimal, opinionated guided discovery workspace so small consulting teams can start and complete a discovery session quickly (1–2 hours) with low onboarding friction.",
+        "feature_ranks": [
+          1,
+          2
+        ],
+        "deliverables": [
+          "Guided discovery flow (required core steps: problem statement, users, top assumptions, ideas, experiments) with progress tracking, required fields and short-rationale prompts to keep sessions focused",
+          "Template library with ~5 opinionated, editable-but-simple templates (problem framing, persona, hypothesis, experiment, one-page proposal shell) and ability to duplicate/rename/reorder blocks (limited customization)",
+          "In-app micro-onboarding (self-serve signup, short walkthrough/tooltips) and opinionated defaults to minimize configuration",
+          "Basic workspace share (copy link) to enable quick collaboration and handoff"
+        ],
+        "features": [
+          "Guided discovery flow",
+          "Template library"
+        ]
+      },
+      {
+        "phase": "Phase 2 — Prioritization engine",
+        "timeline": "Weeks 5–8",
+        "objective": "Deliver a configurable yet opinionated prioritization engine so teams can score and rank ideas consistently with transparent rationale required for each score.",
+        "feature_ranks": [
+          3
+        ],
+        "deliverables": [
+          "Default scoring model (Impact, Confidence, Effort) with required short rationale for each score and visible score breakdown",
+          "Optional support for RICE and WSJF frameworks (toggleable per workspace) with server-side validation of calculations",
+          "UI flows for entering scores, viewing ranked lists and recommended top ideas, and exporting score breakdowns",
+          "Light guardrails to limit customization depth and ensure fast time-to-value"
+        ],
+        "features": [
+          "Configurable prioritization engine"
+        ]
+      },
+      {
+        "phase": "Phase 3 — Proposal export and sharing integrations",
+        "timeline": "Weeks 9–12",
+        "objective": "Auto-generate concise, client-ready outputs and basic integrations so teams can produce and share a one-page proposal quickly.",
+        "feature_ranks": [
+          4
+        ],
+        "deliverables": [
+          "One-page proposal generator (fixed PDF and simple slide template) that compiles problem, users, top ideas, prioritized recommendation and next validation steps",
+          "Limited template slots for small customizations (title, logos, one paragraph note) to reduce formatting variability",
+          "Export connectors: PDF export, simple slide export (PPTX), Google Drive save, Slack share, and copy-link sharing for results",
+          "Quality checks and mapping rules to ensure clean, predictable output across exports"
+        ],
+        "features": [
+          "One-page proposal generator"
+        ]
+      },
+      {
+        "phase": "Phase 4 — Decision log & audit trail",
+        "timeline": "Weeks 13–16",
+        "objective": "Add a lightweight decision log to record who made decisions, scores and rationales, and changes over time to support governance and handoffs without enterprise audit complexity.",
+        "feature_ranks": [
+          5
+        ],
+        "deliverables": [
+          "Immutable decision entries recording actor (who), timestamp (when), what changed (field/score), old/new values and required rationale text",
+          "Viewable change history per item and workspace (chronological), with simple filters (by user, date, item)",
+          "Exportable audit CSV/JSON of decision history for handoffs and record-keeping",
+          "Lightweight UI for reviewing and annotating past decisions (no legal-grade compliance features)"
+        ],
+        "features": [
+          "Decision log & audit trail"
+        ]
+      }
+    ],
+    "proposal": {
+      "product_name": "Discovery Accelerator",
+      "executive_summary": "Discovery Accelerator is a lightweight, opinionated web app that helps small technology-consulting teams run fast, repeatable discovery sessions with minimal setup. It guides teams through a compact discovery flow (problem framing, target users, assumptions, idea generation, prioritization and experiments), enforces short rationales for prioritization, compiles results into a one-page exportable proposal (PDF/PPTX), and records a basic decision trail. The MVP prioritizes speed-to-value, low onboarding friction, affordability and opinionated defaults: self-serve signup (email/password), short in-app walkthrough, ~5 editable-but-simple templates, a default prioritization model (Impact, Confidence, Effort) with optional RICE/WSJF toggles, one-page export (fixed PDF/PPTX templates), lightweight decision logging, and basic connectors for copy-link, Google Drive and Slack. The plan adds explicit, testable acceptance criteria per phase, stricter prioritization specs, template enumerations and editing guardrails, export layout and fallback rules, decision-log immutability and GDPR behavior, OAuth scope details, basic security and operational controls, engineering assumptions and a concrete analytics instrumentation plan to validate pilot success.",
+      "problem_statement": "Small consulting teams spend excessive time on repetitive, ad-hoc discovery work that is inconsistently documented across engagements. This leads to duplicated effort, slow proposal cycles, unclear trade-offs and low confidence in prioritization decisions. Teams need a lightweight, repeatable system that standardizes outputs and preserves decision rationale without heavy onboarding or deep customization.",
+      "proposed_solution": "Deliver a minimal, opinionated discovery workspace that: 1) walks teams through a required core flow (problem statement, users, assumptions, ideas, prioritization, validation experiments) with progress tracking and required rationale fields; 2) provides ~5 editable-but-simple templates to reduce setup and enforce best-practice structure; 3) includes a configurable prioritization engine with an exact default formula and optional RICE/WSJF frameworks, required short rationales, visible score breakdown and explicit behavior for framework switches; 4) auto-generates a one-page exportable proposal (fixed PDF and PPTX templates) using mapped sections and strict allowed customizations; 5) records a lightweight, append-only decision log with view/export and GDPR-safe redaction; and 6) supports basic share/export integrations (copy link, Google Drive via limited scope OAuth, Slack via limited scope). The MVP truncates deep customization, enterprise SSO and advanced analytics to keep development affordable and onboarding light.",
+      "target_users": [
+        "Engagement Lead (manages client engagements and coordinates small cross-functional teams on short projects)",
+        "Product Manager (Consulting) who runs discovery workshops, captures hypotheses and prioritizes ideas"
+      ],
+      "implementation_approach": "Phased, iterative delivery across 16 weeks with measurable acceptance for each phase and a defined pilot: Phase 1 (Weeks 1–4) — Core guided discovery flow, template library (~5 templates), micro-onboarding, progress tracking, short-rationale enforcement and copy-link share. Phase 2 (Weeks 5–8) — Prioritization engine: default formula (Impact*Confidence/Effort), 1–10 numeric scales, required rationale min 10 characters, optional RICE and WSJF toggles with server-side validation, tie-break rules and snapshoted historical scores. Phase 3 (Weeks 9–12) — One-page proposal generator (fixed layout), PPTX and PDF generation using proven libraries, allowed small customization (title, logo, one paragraph note), Google Drive and Slack basic connectors, export quality checks and SLA/fallback UX. Phase 4 (Weeks 13–16) — Lightweight decision log: immutable entries recording who/when/what/old->new/rationale, viewable history, CSV/JSON export, GDPR-safe redaction; admin controls for retention and workspace-level export. Delivery assumptions: cross-functional team (product manager, 2 frontend, 1 backend, 1 designer, 1 QA) working iteratively; reuse of open-source libraries for PDF/PPTX (Puppeteer or wkhtmltopdf for PDF; PptxGenJS for PPTX) and standard OAuth flows for Google and Slack. Critical path dependencies include OAuth app verification, library stability and pilot user recruitment.",
+      "success_metrics": [
+        "Time-to-proposal: median(workspace_started -> export_generated) <= 2 hours in pilot. Baseline: to be measured during pilot. Pilot sample: N=10 consulting teams, minimum 30 completed workspace exports across teams within 8 weeks. Phase 1 acceptance requires median <=2 hours and completion rate >=60% among pilot workspaces (>=30 samples).",
+        "Discovery completion rate: percentage of started workspaces that generate an export. Target: >=60% in pilot (Phase 1 acceptance). Baseline: to be measured. Calculation: (# workspaces with export_generated)/(# workspace_started) over pilot period.",
+        "Adoption (pilot): percent of pilot teams creating >=1 workspace/month. Target: 40% of pilot teams active monthly. Pilot size: N=10 teams tracked for 8 weeks post-launch.",
+        "Template reuse: each core template used at least 5 times/month across pilot users (target). Baseline: to be measured.",
+        "Prioritization discipline: percent of scored ideas where each required metric has a rationale >=10 characters. Target: >=95% compliance in v1. Measure by counting score_saved events with associated rationale length.",
+        "Export usage: percent of completed workspaces exported as PDF or PPTX. Target: >=50% within first 3 months. Baseline: to be measured.",
+        "Onboarding metrics: signup time (signup_start -> signup_complete) median <5 minutes. First-run walkthrough completion time (walkthrough_start -> walkthrough_complete) median <5 minutes and completion rate >70% in pilot (Phase 1 acceptance).",
+        "Performance: median initial app load <=2s on broadband; scoring interactions median <200ms; export generation median <5s. Baseline: to be measured in staging/pilot. If SLA missed, provide asynchronous export with notification as fallback.",
+        "Security/compliance: password recovery, data-export/delete flows implemented and tested in pilot; GDPR/CCPA basic support validated. Baseline: to be measured.",
+        "Analytics instrumentation coverage: key events (workspace_started, walkthrough_completed, score_saved, export_generated, decision_logged) must be emitted and collected for all pilot activity. Phase-level success will be measured using these events."
+      ],
+      "risks_and_mitigations": [
+        "Scope creep and UX complexity: Risk — trying to cover many discovery approaches increases onboarding and dev cost. Mitigation — strictly minimal core flow, limit optional branches; acceptance gated by Phase 1 measurable targets (median <=2 hours, completion rate >=60% on pilot N=10 with >=30 workspaces).",
+        "Over-customization increases setup time: Risk — deep template edits blow up scope. Mitigation — ship 5 opinionated templates with limited editing (text edits, rename blocks, reorder blocks within controlled limits); defer deep template editor to later releases.",
+        "Prioritization complexity and calculation errors: Risk — multiple frameworks and conversions create inconsistent scores. Mitigation — define exact default formula: default_score = (Impact * Confidence) / Effort. Numeric scales 1–10. RICE supported as Reach * Impact * Confidence / Effort (with Reach integer per time window). WSJF supported as (User/Business Value + Time Criticality + Risk Reduction) / Job Size. Server-side validation of calculations, required rationale >=10 chars, tie-breaking rules (see below), and snapshot historical scores when frameworks switch.",
+        "Export variability and failures: Risk — formatting across PDF/PPTX varies by content. Mitigation — fixed one-page layout, limited allowed customizations (title, logo, one-paragraph note), use Puppeteer/PDF library for PDF and PptxGenJS for PPTX, quality checks pre-export (required fields present, text length caps), and fallback asynchronous export with email/notification if synchronous export fails or exceeds SLA.",
+        "Decision-log expansion into enterprise audit: Risk — building legal-grade audit increases scope. Mitigation — lightweight append-only log that records actor (who), timestamp (when), field changed (what), old/new values and rationale; entries immutable (no in-place edits). Allow addendum annotations (separate entries) but not edits. Export CSV/JSON supports redaction flags for GDPR. Defer retention policies and legal-grade audit to later releases.",
+        "Integration complexity (Google Drive/Slack): Risk — OAuth verification and scope creep delay launch. Mitigation — minimal OAuth scopes: Google Drive scope=drive.file (per-file access) and openid/email/profile if needed for auth; Slack scopes=chat:write, files:write:user, users:read. Define exact message and folder behavior (see below). Provide manual download/upload fallback for non-authorizers.",
+        "Security and ops risks: Risk — insufficient security or data loss. Mitigation — TLS 1.2+, encryption-at-rest (AES-256), basic rate limiting (100 req/min per IP by default), session idle timeout 30 minutes, daily backups and workspace-level export, account recovery via email time-limited tokens and optional secondary recovery email, optional SSO (SAML/OIDC) on roadmap.",
+        "Engineering assumptions and dependencies: Assumptions — a 5–6 person cross-functional team (2 FE, 1 BE, 1 designer, 1 QA, 1 product) can deliver phased MVP in ~16 weeks. Third-party libraries: PDF (Puppeteer or wkhtmltopdf), PPTX (PptxGenJS), OAuth via Google SDK and Slack SDK. Critical dependencies: OAuth app verification (Google may take time), library bugs/performance, and pilot user recruitment. Contingency — if OAuth approvals delay, ship copy-link + download-only export and a manual connector flow; if PPTX library delays, provide image-based PPTX or PDF-only export for v1.",
+        "Analytics instrumentation plan: Capture events with consistent naming/structure, user/workspace IDs, timestamps and relevant metadata. Required events: user_signed_up, workspace_started, walkthrough_started, walkthrough_completed, template_used, idea_created, score_saved (with metric values and rationale length), workspace_export_requested, export_generated, export_failed, decision_logged, oauth_connected. Pilot metric calculation rules: sample = first 10 pilot teams; require >=30 completed workspaces across them or extend pilot. Compute medians and rates over the pilot period (8 weeks). Store raw event data for later aggregate reporting."
+      ]
+    },
+    "review_score": 8,
+    "revision_count": 2,
+    "outcome": "Finalized at the revision limit without approval",
+    "open_feedback": [
+      "Clarify Phase-level acceptance criteria and measurable definitions for Phases 2–4 (e.g., target accuracy/stability for prioritization engine, export success targets, decision-log retention/defaults). Include exact pass/fail thresholds and sample sizes for each phase rather than relying only on Phase 1 pilot numbers.",
+      "Enumerate and lock down the five core templates (names and rough field lists) and specify template editing guardrails (which fields are editable, what reorder/duplication is allowed). This prevents scope creep and ensures export/layout mapping rules are implementable.",
+      "Define exact prioritization behaviors: provide tie-break rules, explicit server-side calculation formulas for each framework (including Reach/time window units for RICE and numeric ranges), and precise snapshot behavior when switching frameworks (what historical scores look like and how they map).",
+      "Expand GDPR/data-retention and redaction spec: define default retention periods, redaction mechanics (soft-delete vs irreversible redaction), export deletion flows, and how immutable decision entries comply with GDPR (e.g., addendum vs redaction).",
+      "Detail OAuth contingency and timeline: acknowledge Google OAuth verification risk and include fallback behavior (copy-link + download-only export, manual Drive connector steps). Specify exact OAuth scopes that will be requested and user consent UX.",
+      "Tighten security and operational details: specify encryption-at-rest key management approach, backup/restore RTO/RPO targets, rate-limiting thresholds per endpoint, logging/PII practices, and whether penetration testing or SSO will be required before GA for paying customers.",
+      "Add more explicit instrumentation schema: list key event fields and required metadata (user_id, workspace_id, timestamps, numeric metric values, rationale_length, export_format, export_latency, error_codes) and a data retention plan for analytics.",
+      "Clarify collaboration model: state whether the workspace supports concurrent multi-user editing, locking, or single-editor sessions. If realtime editing is out of scope, define expected UX (e.g., copy-link invites to collaborate sequentially) to align with constraints on integration depth."
+    ]
+  },
+  "workflow_path": [
+    "analyze_requirements",
+    "prioritize_features",
+    "assess_feasibility",
+    "create_roadmap",
+    "generate_proposal",
+    "review_proposal",
+    "revise_proposal",
+    "review_proposal",
+    "revise_proposal",
+    "review_proposal",
+    "finalize_plan"
+  ],
+  "agents": [
+    {
+      "workflow": "Google ADK",
+      "agent": "product_analysis_agent",
+      "status": "completed",
+      "words": 335,
+      "word_limit": 350,
+      "within_limit": true,
+      "shortened": false,
+      "seconds": 66.7,
+      "error": "",
+      "output": "Product opportunity\n- A compact, opinionated web app that removes repetitive discovery overhead for small technology‑consulting teams by enforcing a short, repeatable flow (problem framing → users → assumptions → ideas → prioritization → experiments), providing opinionated templates, a simple prioritization engine, one‑page export and a lightweight decision trail with minimal onboarding and basic integrations.\n\nTarget users\n- Engagement Lead: coordinates short client engagements and needs fast, consistent, client‑ready proposals and documented trade‑offs.\n- Product Manager (Consulting): runs discovery workshops, captures hypotheses, prioritizes ideas and needs lightweight tools to preserve rationale and speed handoffs.\n\nUser needs\n- Rapid time‑to‑proposal with minimal setup and self‑serve onboarding so a team can complete discovery in a single session.\n- Consistent, comparable discovery outputs and defensible prioritization (visible score breakdowns and required short rationales).\n- Lightweight export of findings into a client‑ready one‑page PDF/PPTX and easy sharing (copy‑link, Google Drive, Slack).\n- A readable, append‑only decision log to preserve who/when/why for governance and handoffs without enterprise audit complexity.\n\nLimitations of the current process\n- Discovery is ad hoc and inconsistently documented across engagements, causing duplicated effort and slow proposal cycles.\n- Prioritization is subjective and rationale is lost, lowering stakeholder confidence and slowing approvals.\n- Preparing concise client proposals is time‑consuming; onboarding new team members to discovery practices takes too long.\n\nAssumptions to validate\n- Operational: small teams will accept opinionated ~5 templates and limited customization as sufficient for most engagements.\n- Time‑to‑value: teams can complete a discovery flow and generate an export within ~1–2 hours (Phase 1 acceptance targets).\n- Prioritization: default score formula ((Impact * Confidence) / Effort) plus optional RICE/WSJF toggles will be usable and defensible; required rationale >=10 chars is acceptable and adopted.\n- Adoption/usage: pilot metrics (completion rate ≥60%, median time‑to‑proposal ≤2h, export usage targets) are achievable with basic integrations (copy‑link, Google Drive, Slack).\n- Delivery: a 5–6 person cross‑functional team and reuse of PDF/PPTX/OAuth libraries can deliver the phased MVP within the planned timeline; OAuth verification and pilot recruitment are feasible within dependencies."
+    },
+    {
+      "workflow": "Google ADK",
+      "agent": "solution_design_agent",
+      "status": "completed",
+      "words": 410,
+      "word_limit": 400,
+      "within_limit": true,
+      "shortened": false,
+      "seconds": 69.0,
+      "error": "",
+      "output": "User experience\n- Guided minimal flow: a single linear workspace that walks teams through required steps (Problem → Users → Top Assumptions → Ideas → Prioritization → Experiments) with a compact progress bar and required fields. Each step enforces short rationale inputs (prioritization rationales >=10 chars) and prevents export until required fields complete.\n- Opinionated template set: ship ~5 editable-but-simple templates (problem framing, persona, hypothesis, experiment, one‑page shell). Templates allow text edits, rename/duplicate/reorder blocks within guarded limits to avoid heavy setup.\n- Prioritization UI: per-idea score entry with 1–10 numeric inputs (Impact, Confidence, Effort by default) or a workspace toggle to RICE/WSJF. Show live score breakdown and a highlighted recommended top idea; require rationale for each metric. Tie-break rule: snapshoted timestamps + creator-assigned tie priority.\n- One‑page export & sharing: single fixed-layout PDF/PPTX with only small customizations (title, logo, one‑paragraph note). Export button runs validation (required fields, text caps) and fallback to async export with notification if synchronous generation fails. Quick share via copy-link, Google Drive save and Slack share.\n- Low-friction onboarding: self-serve signup (email/password), micro-walkthrough (<5 min), and in-app tooltips. Collaboration is lightweight: copy-link sharing and simple presence indicators (no real-time CRDT editing in v1).\n\nTechnical solution design\n- Architecture: single-page app (frontend framework) + lightweight REST/GraphQL API (backend) + relational DB (Postgres) for structured data (workspaces, templates, ideas, scores, decision log). Store exports/files in object storage (S3-compatible). Keep one cloud deployment to reduce ops overhead.\n- Reuse proven libraries: Puppeteer/wkhtmltopdf for PDF, PptxGenJS for PPTX; OAuth SDKs for Google Drive and Slack with minimal scopes (drive.file; chat:write/files:write:user). Implement server-side validation of prioritization formulas and snapshot scores on framework switches.\n- Decision log: append-only table recording actor, timestamp, field, old/new values and rationale; immutable entries with CSV/JSON export and redaction flags for GDPR-safe handling (soft-delete/redact flows). Simple retention admin per workspace (defer enterprise retention policies).\n- Instrumentation & metrics: emit core events (workspace_started, walkthrough_completed, score_saved with rationale_length, export_generated, decision_logged) to analytics pipeline for pilot validation. Ensure performance SLAs: fast UI interactions (<200ms for scoring) and async fallback for exports (>5s).\n- Ops & security (affordable baseline): TLS, password reset tokens, encryption-at-rest, daily backups, basic rate limiting and session idle timeout. Host on managed services to minimize maintenance. Contingency: if OAuth verification delays, ship copy-link + download-only exports and add connectors later.\n\nAcceptance references: implement Phase 1–4 features per roadmap and measurable pilot targets (e.g., median time-to-proposal <=2 hours, completion rate >=60%, rationale compliance >=95%) as built-in validation checks."
+    },
+    {
+      "workflow": "Google ADK",
+      "agent": "product_manager_agent",
+      "status": "completed",
+      "words": 330,
+      "word_limit": 300,
+      "within_limit": true,
+      "shortened": false,
+      "seconds": 67.2,
+      "error": "",
+      "output": "Decisions and priorities (ranked, with brief rationale)\n\n1) Guided discovery flow — Top priority\n- Ship a strict, minimal linear workspace (problem → users → assumptions → ideas → prioritization → experiments) with progress tracking and required fields. \n- Reason: Core user need is a lightweight, repeatable flow that delivers time-to-proposal in one session and reduces ad-hoc variation.\n\n2) Template library (~5 opinionated templates) — High\n- Provide editable-but-limited templates (problem framing, persona, hypothesis, experiment, one‑page shell) with guarded rename/duplicate/reorder only.\n- Reason: Templates deliver standardization and low onboarding friction with minimal setup cost.\n\n3) Configurable prioritization engine — High\n- Default formula = (Impact * Confidence) / Effort (1–10 scales), require short rationale (>=10 chars) per metric; support toggles for RICE and WSJF with server-side validation and snapshotting on switches.\n- Reason: Defensible, transparent scoring is essential to restore stakeholder confidence and comparability across engagements.\n\n4) One‑page proposal generator & basic exports — Medium\n- Fixed PDF/PPTX one‑page templates with only small customizations (title, logo, one-paragraph note); synchronous export with async fallback; quality checks pre-export.\n- Reason: Fast, client-ready outputs are core value but export complexity must be constrained to keep scope small.\n\n5) Decision log (lightweight, append-only) — Low (but included in MVP roadmap)\n- Basic immutable entries (who/when/what/old→new/rationale), per-item history view, CSV/JSON export, GDPR-safe redaction flags.\n- Reason: Needed for handoffs/governance but defer enterprise-grade audit complexity.\n\nOperational/product guardrails (decisions)\n- Opinionated defaults and limited customization depth to avoid scope creep and onboarding friction.\n- Minimal integrations only: copy-link, Google Drive (drive.file scope), Slack (chat:write/files:write:user); OAuth contingency = copy-link / download-only fallback.\n- No realtime CRDT editing in v1 — lightweight collaboration via share links and presence indicators.\n- Phase gating: Phase 1 acceptance (pilot) metrics (median time-to-proposal <=2h; completion rate >=60%; rationale compliance target) used to validate before expanding scope.\n\nDeferred (explicitly out of scope)\n- Deep template/customization editor, enterprise SSO/auditing/legal-grade logs, complex two-way PM/tool sync, extensive analytics/dashboards, advanced/custom scoring beyond default + RICE/WSJF, full slide/presentation designer."
+    },
+    {
+      "workflow": "Microsoft-style",
+      "agent": "product_reviewer_agent",
+      "status": "completed",
+      "words": 344,
+      "word_limit": 300,
+      "within_limit": true,
+      "shortened": false,
+      "seconds": 68.6,
+      "error": "",
+      "output": "Strengths\n- Clear, well-scoped problem and focused value proposition: opinionated, low‑friction discovery for small consulting teams. \n- Phased roadmap with pragmatic MVP gates (guided flow + templates → prioritization → export → decision log). \n- Concrete product choices: fixed template approach, explicit default prioritization formula, server-side validation, export fallback, and analytics instrumentation—these reduce implementation ambiguity and scope creep. \n- Contingencies called out (OAuth delays → copy-link/download-only; async export fallback). Acceptance metrics for Phase 1 provide an initial testable target.\n\nGaps and contradictions\n- Templates not enumerated or field-mapped in the plan itself (open_feedback asks to lock the five core templates and editing guardrails). Export mapping depends on that yet remains underspecified. \n- Phase-level acceptance criteria are only concrete for Phase 1; Phases 2–4 lack clear pass/fail thresholds, sample sizes, and error/accuracy targets. \n- GDPR vs. immutability tension: “append-only immutable entries” conflicts with data‑subject rights unless redaction mechanics and retention rules are fully defined. \n- OAuth scope references are inconsistent across docs (drive.file vs. mention of openid/email/profile), and the verification timeline/UX for consent is not finalized. \n- Collaboration model ambiguity: plan says no real‑time CRDT in v1 but also references presence indicators and quick collaboration—behavior under concurrent edits is unclear.\n\nRisks (residual)\n- Scope creep via template/customization or prioritization-framework differences, causing UX complexity. \n- OAuth approval or third‑party library instability delaying integrations or exports. \n- GDPR/legal exposure if immutability and redaction are not reconciled. \n- Pilot metrics may be unreliable without clearer sample sizing for later phases and more complete instrumentation schema.\n\nRecommended changes\n- Enumerate and freeze the five templates (fields, allowed edits, mapping to export slots) before Phase 1 dev. \n- Define explicit acceptance criteria for Phases 2–4: accuracy/performance thresholds, sample sizes and error budgets. \n- Specify GDPR-compatible redaction mechanics for immutable logs (soft-delete vs irreversible redaction) and default retention policies. \n- Finalize exact OAuth scopes and an approval contingency timeline; document user consent UX. \n- Lock the collaboration surface: state expected concurrent-edit behavior and conflict resolution for v1. \n- Publish a minimal analytics schema (required event fields) to ensure pilot metric reliability."
+    },
+    {
+      "workflow": "Microsoft-style",
+      "agent": "final_strategy_agent",
+      "status": "completed",
+      "words": 395,
+      "word_limit": 350,
+      "within_limit": true,
+      "shortened": true,
+      "seconds": 151.6,
+      "error": "",
+      "output": "Direction (one sentence)\n- Deliver an opinionated, low‑friction web workspace that lets small consulting teams complete a repeatable discovery session and produce a one‑page client proposal in a single 1–2 hour session, preserving score rationale and a lightweight decision trail.\n\nHow we resolved the reviewer’s main points\n- Templates locked + guardrails: freeze five core templates for v1 — Problem Framing, Persona, Hypothesis, Experiment, One‑Page Proposal. Each maps to fixed export slots (title, summary, target users, top assumptions, top ideas, prioritized recommendation, next steps). Editable only: text, title, logo, reorder/duplicate allowed blocks; no schema changes.\n- Phase acceptance criteria (Phases 2–4):\n  - Phase 2 (Prioritization): rationale_compliance ≥95% (rationale_length ≥10 chars); server-side validation in pilot; scoring UI latency median <200ms.\n  - Phase 3 (Export & integrations): export generation median ≤5s; export usage ≥50% of completed workspaces within 3 months; synchronous export fallback validated (async fallback tested).\n  - Phase 4 (Decision log): immutable entries recorded/exportable; decision_logged events emitted for 100% of decisions; GDPR redaction flow validated in pilot exports.\n- GDPR vs immutability: append‑only decision entries plus GDPR-safe redaction flags. Redaction = soft‑delete marker replacing readable content while preserving metadata (who/timestamp/field) and a redaction audit entry. Exports/CSV include redaction flags; workspace-level data-export/delete flows supported.\n- OAuth scopes + contingency: minimal scopes — Google Drive: drive.file; Slack: chat:write, files:write:user. Single contextual consent. If OAuth verification delays, ship copy‑link, download-only exports, and manual Drive upload instructions.\n- Collaboration model: no realtime CRDT in v1. Lightweight collaboration via copy‑link invites, presence indicator, optimistic editing with conflict detection and last‑write/refresh prompt; single‑editor locking per item on conflict.\n- Minimal analytics schema: require events with user_id, workspace_id, timestamp, event_type, numeric metric_values (Impact/Confidence/Effort), rationale_length, export_format, export_latency, error_code.\n\nFirst release (Phase 1)\n- Deliver: guided discovery flow + ~5 templates, micro‑onboarding, progress tracking, required short rationales, copy‑link share.\n- Acceptance: pilot N=10 teams, ≥30 completed workspaces; median time‑to‑proposal ≤2 hours; completion rate ≥60%; signup <5min; walkthrough median <5min and >70% completion.\n\nSuccess measures (pilot)\n- Median workspace_started → export_generated ≤2 hours.\n- Completion rate ≥60%.\n- Rationale compliance ≥95%.\n- Export usage ≥50% within 3 months.\n- Events emitted: workspace_started, walkthrough_completed, score_saved, export_generated, decision_logged.\n\nNext steps (immediate)\n1) Publish five template schemas and export mapping. 2) Add Phase 2–4 checks to QA. 3) Implement GDPR redaction and decision‑log export. 4) Integrate OAuth scopes and contingency flow. 5) Implement analytics schema and recruit pilot teams."
+    }
+  ],
+  "framework_ranking": [
+    {
+      "Rank": 1,
+      "Framework": "LangGraph",
+      "Output produced": true,
+      "Word count": 2818,
+      "Concept coverage %": 83.3,
+      "Capability score %": 66.7,
+      "Overall score": 80.0,
+      "Concepts missing": "pain points, feasibility"
+    },
+    {
+      "Rank": 2,
+      "Framework": "Microsoft-style",
+      "Output produced": true,
+      "Word count": 739,
+      "Concept coverage %": 75.0,
+      "Capability score %": 33.3,
+      "Overall score": 63.3,
+      "Concepts missing": "pain points, features, feasibility"
+    },
+    {
+      "Rank": 3,
+      "Framework": "LangChain",
+      "Output produced": true,
+      "Word count": 1232,
+      "Concept coverage %": 66.7,
+      "Capability score %": 33.3,
+      "Overall score": 60.0,
+      "Concepts missing": "feasibility, roadmap, risks, scope"
+    },
+    {
+      "Rank": 3,
+      "Framework": "Google ADK",
+      "Output produced": true,
+      "Word count": 1075,
+      "Concept coverage %": 83.3,
+      "Capability score %": 16.7,
+      "Overall score": 60.0,
+      "Concepts missing": "pain points, risks"
+    }
+  ],
+  "recommendation": {
+    "framework": "LangGraph",
+    "reason": "LangGraph has the highest overall score (80.0), with 83.3% concept coverage and a 66.7% capability score. Best suited for: multi-step processes with branching, loops and limits."
+  },
+  "best_practices": {
+    "Secrets come from the environment and .env is ignored by Git": true,
+    "Input is validated before any model call": true,
+    "Model outputs are validated against schemas": true,
+    "Invalid structured output is retried": true,
+    "Tool calls are logged with their results": true,
+    "Review loop has a revision limit": true,
+    "Agents have scoped instructions and output limits": true,
+    "Agent failures are recorded, not hidden": true,
+    "Each task is validated before the project is scored": true,
+    "Human approval before the plan is finalized": false,
+    "Saved checkpoints so that a run can resume": false,
+    "Token and cost tracking": false,
+    "Output quality measured against a reference set": false
+  },
+  "project_summary": {
+    "executive_summary": "Discovery Accelerator is a lightweight, opinionated web app that guides small consulting teams through a short, repeatable discovery flow to produce a one-page client proposal within a single 1–2 hour session. The product ships a core guided flow and five locked templates (Problem Framing, Persona, Hypothesis, Experiment, One-Page Proposal) that map to fixed export slots, minimizing configuration and ensuring consistent output. Acceptance criteria for later phases were defined to ensure prioritization rationale, export performance, and an immutable decision log with GDPR-safe redaction. OAuth integrations use minimal scopes with contingency fallbacks (copy-link/download) if verification is delayed. Collaboration is lightweight: copy-link sharing, presence indicators, optimistic edits with conflict detection, and single-item locks on conflict. A minimal analytics schema captures necessary events and metrics. Phase 1 success is defined by pilot goals (10 pilot teams, ≥30 completed workspaces, median time-to-proposal ≤2 hours, completion rate ≥60%, walkthrough median <5min). Immediate next steps focus on publishing templates, QA checks for later phases, GDPR/redaction implementation, OAuth and contingency flows, analytics, and pilot recruitment.",
+    "frameworks_used": [
+      "LangChain: Prompt templates, structured discovery report, tool calling (Task 1)",
+      "LangGraph: Eight-node planning workflow with a review loop (Task 2)",
+      "Google ADK: Three specialist agents run through a runner (Task 3)",
+      "Microsoft-style: Reviewer agent followed by a strategy agent (Task 3)"
+    ],
+    "completed_capabilities": [
+      "LangChain: Structured output",
+      "LangChain: Tool calling",
+      "LangGraph: Structured output",
+      "LangGraph: Shared state",
+      "LangGraph: Conditional routing",
+      "LangGraph: Review step",
+      "Google ADK: Multiple agents",
+      "Microsoft-style: Multiple agents",
+      "Microsoft-style: Review step"
+    ],
+    "final_framework_recommendation": "LangGraph. LangGraph has the highest overall score (80.0), with 83.3% concept coverage and a 66.7% capability score. Best suited for: multi-step processes with branching, loops and limits.",
+    "implementation_best_practices": [
+      "Secrets come from the environment and .env is ignored by Git",
+      "Input is validated before any model call",
+      "Model outputs are validated against schemas",
+      "Invalid structured output is retried",
+      "Tool calls are logged with their results",
+      "Review loop has a revision limit",
+      "Agents have scoped instructions and output limits",
+      "Agent failures are recorded, not hidden",
+      "Each task is validated before the project is scored",
+      "Coverage: 69.2%"
+    ],
+    "project_limitations": [
+      "Scope limited to small consulting teams and short discovery sessions; features and templates are intentionally opinionated and fixed to reduce configuration, which may not suit complex or enterprise discovery processes.",
+      "No real-time collaborative editing (CRDT) in v1; collaboration is limited to copy-link sharing, presence indicators, optimistic edits and conflict detection which may not meet expectations for synchronous co-editing.",
+      "Decision immutability balanced with GDPR requirements using soft-redaction flags; while readable content can be redacted, exports will indicate redactions and retain metadata, which may not satisfy stringent legal or audit demands without further compliance work.",
+      "OAuth integrations use minimal scopes but rely on third-party verification timelines; if verification is delayed the product falls back to manual export and upload flows, reducing automation for some users."
+    ],
+    "recommended_next_steps": [
+      "Publish and lock the five core template schemas and their export mappings to ensure consistent v1 behavior and enable export testing.",
+      "Add Phase 2–4 acceptance checks into QA and test server-side rationale validation, scoring UI latency, export generation performance, decision-log immutability and GDPR redaction flows.",
+      "Implement the GDPR-safe redaction mechanism and exports for the decision log so teams can redact identifiable content while preserving audit metadata.",
+      "Integrate OAuth with minimal scopes (drive.file, chat:write, files:write:user) and implement contingency flows (copy-link, download instructions) in case verification delays occur.",
+      "Implement the minimal analytics schema and event tracking (workspace_started, walkthrough_completed, score_saved, export_generated, decision_logged) and recruit 10 pilot teams to validate pilot success measures."
+    ],
+    "overall_project_score": "86.6 / 100"
+  },
+  "task_status": {
+    "Task 1": {
+      "Text analysis produced": true,
+      "One product name": true,
+      "Problem analysis and product idea present": true,
+      "Exactly two user personas with pain points": true,
+      "Exactly five features with priorities": true,
+      "Model selected and ran at least one tool": true,
+      "Blank input is rejected": true
+    },
+    "Task 2": {
+      "Eight workflow nodes registered": true,
+      "Requirements, scope and constraints present": true,
+      "Five prioritized features": true,
+      "Every feature has a feasibility assessment": true,
+      "Every feature is on the roadmap": true,
+      "Proposal generated and reviewed": true,
+      "Revision limit respected": true,
+      "Routing correct for all cases": true,
+      "Plan finalized": true
+    },
+    "Task 3": {
+      "Three ADK agents completed": true,
+      "Reviewer and strategy agents completed": true,
+      "Every agent stayed within its output limit (20% tolerance)": true,
+      "Outputs consolidated with a final strategy": true
+    },
+    "Task 4": {
+      "Four framework profiles": true,
+      "Every framework scored and ranked": true,
+      "Primary framework recommended": true,
+      "Structured evaluation of every framework": true,
+      "Best-practice coverage calculated": true,
+      "Project summary complete": true
+    }
+  }
+}
