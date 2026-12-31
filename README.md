@@ -30,9 +30,9 @@ Fill in `.env`:
 
 | Setting | Value |
 |---|---|
-| `AZURE_OPENAI_ENDPOINT` | Resource endpoint, such as `https://my-resource.openai.azure.com`, with nothing after the host name |
+| `AZURE_OPENAI_ENDPOINT` | Either the resource endpoint, such as `https://my-resource.openai.azure.com`, or the full address from a course lab or API gateway, ending in `/deployments/<name>` |
 | `AZURE_OPENAI_API_KEY` | A key for that resource |
-| `AZURE_OPENAI_API_VERSION` | The API version supplied with the deployment, `2024-10-21` or later |
+| `AZURE_OPENAI_API_VERSION` | The API version supplied with the deployment, such as `2024-12-01-preview` |
 | `AZURE_OPENAI_DEPLOYMENT` | The deployment name, which can differ from the model name |
 | `AZURE_OPENAI_REASONING_EFFORT` | Optional; see below |
 

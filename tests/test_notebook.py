@@ -20,10 +20,12 @@ from stub_azure_server import StubState, start  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK = ROOT / "product_design_studio.ipynb"
 
+GATEWAY_PATH = "/lab-gateway/deployments/stub-deployment"
 SCENARIOS = {
     "revise_once": {},
     "never_approved": {"reviews": ("revise",)},
     "approved_after_invalid_report": {"reviews": ("approve",), "bad_first_report": True},
+    "gateway": {"reviews": ("approve",)},
     "agent_failure": {"reviews": ("approve",), "fail_marker": "You are a solution designer"},
 }
 
@@ -34,9 +36,12 @@ def run(name, workdir):
     server = start(state)
     notebook = nbformat.read(NOTEBOOK, as_version=4)
     notebook.cells = [c for c in notebook.cells if not c.source.startswith("%pip")]
+    endpoint = f"http://127.0.0.1:{server.server_port}"
+    if name == "gateway":
+        endpoint += GATEWAY_PATH + "/"
     env = {
         **os.environ,
-        "AZURE_OPENAI_ENDPOINT": f"http://127.0.0.1:{server.server_port}",
+        "AZURE_OPENAI_ENDPOINT": endpoint,
         "AZURE_OPENAI_API_KEY": "stub-key-value",
         "AZURE_OPENAI_API_VERSION": "2024-10-21",
         "AZURE_OPENAI_DEPLOYMENT": "stub-deployment",
@@ -64,7 +69,7 @@ def complete(results):
     return {task: all(checks.values()) for task, checks in results["task_status"].items()}
 
 
-@pytest.mark.parametrize("name", ["revise_once", "never_approved", "approved_after_invalid_report"])
+@pytest.mark.parametrize("name", ["revise_once", "never_approved", "approved_after_invalid_report", "gateway"])
 def test_all_tasks_complete(runs, name):
     assert complete(runs[name]["results"]) == {f"Task {i}": True for i in range(1, 5)}
 
@@ -107,9 +112,14 @@ def test_agent_failure_is_reported(runs):
     assert adk["Output produced"] is False
 
 
-def test_requests_use_the_azure_deployment(runs):
-    for request in runs["revise_once"]["requests"]:
-        assert "/openai/deployments/stub-deployment/chat/completions" in request["path"]
+@pytest.mark.parametrize("name, base", [
+    ("revise_once", "/openai/deployments/stub-deployment"),
+    ("gateway", GATEWAY_PATH),
+])
+def test_every_request_is_addressed_correctly(runs, name, base):
+    for request in runs[name]["requests"]:
+        assert request["path"] == f"{base}/chat/completions?api-version=2024-10-21"
+        assert request["api_key"] == "stub-key-value"
         # Reasoning models reject both of these
         assert not {"temperature", "max_tokens"} & set(request["body"])
 

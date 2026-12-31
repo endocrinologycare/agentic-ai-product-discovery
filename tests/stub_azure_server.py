@@ -92,7 +92,7 @@ def start(state):
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             system = " ".join(str(m["content"]) for m in body["messages"] if m["role"] in ("system", "developer"))
             with state.lock:
-                state.requests.append({"path": self.path, "body": body})
+                state.requests.append({"path": self.path, "api_key": self.headers.get("api-key"), "body": body})
                 if state.fail_marker and state.fail_marker in system:
                     status, payload = 400, {"error": {"message": "stub failure", "code": "400"}}
                 else:
