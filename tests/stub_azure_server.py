@@ -32,10 +32,11 @@ def from_schema(schema, defs, name="value", index=0):
 class StubState:
     """Scenario switches and a record of the requests received."""
 
-    def __init__(self, reviews=("revise", "approve"), bad_first_report=False, fail_marker=None):
+    def __init__(self, reviews=("revise", "approve"), bad_first_report=False, fail_marker=None, long_marker=None):
         self.reviews = list(reviews)  # the last entry repeats
         self.bad_first_report = bad_first_report
         self.fail_marker = fail_marker  # requests whose system prompt contains this get HTTP 400
+        self.long_marker = long_marker  # these requests get a 500-word answer
         self.requests = []
         self.lock = threading.Lock()
 
@@ -75,6 +76,11 @@ class StubState:
                 ("rank_features_by_value", {"features": [{"name": "A", "impact": 99, "effort": 1}]}),
             ]
         if not calls:
+            system = " ".join(str(m["content"]) for m in body["messages"] if m["role"] in ("system", "developer"))
+            if self.long_marker and self.long_marker in system:
+                return {"role": "assistant", "content": "STUB " * 500}, "stop"
+            if "The text has 500 words" in system:
+                return {"role": "assistant", "content": "STUB " * 490}, "stop"
             return {"role": "assistant", "content": "STUB placeholder text, not model output."}, "stop"
         return {"role": "assistant", "content": None, "tool_calls": [
             {"id": f"call_{i}", "type": "function", "function": {"name": n, "arguments": json.dumps(a)}}

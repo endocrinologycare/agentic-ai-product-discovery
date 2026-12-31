@@ -26,6 +26,7 @@ SCENARIOS = {
     "never_approved": {"reviews": ("revise",)},
     "approved_after_invalid_report": {"reviews": ("approve",), "bad_first_report": True},
     "gateway": {"reviews": ("approve",)},
+    "long_answers": {"reviews": ("approve",), "long_marker": "You are "},
     "agent_failure": {"reviews": ("approve",), "fail_marker": "You are a solution designer"},
 }
 
@@ -101,6 +102,13 @@ def test_tools_run_and_bad_arguments_are_reported(runs):
     calls = runs["revise_once"]["results"]["tool_calls"]
     assert [c["succeeded"] for c in calls] == [True, True, False]
     assert json.loads(calls[1]["result"])[0]["name"] == "B"
+
+
+def test_long_answers_are_shortened_until_within_limit(runs):
+    results = runs["long_answers"]["results"]
+    assert all(a["shortened"] and a["within_limit"] for a in results["agents"])
+    assert complete(results)["Task 3"]
+    assert not any(a["shortened"] for a in runs["revise_once"]["results"]["agents"])
 
 
 def test_agent_failure_is_reported(runs):

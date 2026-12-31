@@ -2,7 +2,7 @@
 
 Course-end project for *Foundations of AI and Agentic AI*. One notebook, [`product_design_studio.ipynb`](product_design_studio.ipynb), turns a single business requirement into a product discovery report, a reviewed product plan, specialist agent outputs and a framework comparison.
 
-> **Status:** the committed notebook has no outputs yet. Its logic has been tested against a local stub, which returns placeholder text. The results and screenshots need a run on a live Azure OpenAI deployment (see [Still to do](#still-to-do)).
+> **Status:** the committed notebook contains a live Azure OpenAI run with all four tasks validated. The product is Discovery Accelerator, and LangGraph is the recommended framework. The [project report](docs/project_report.md) has the full results.
 
 ## What it does
 
@@ -48,7 +48,7 @@ Open the folder in Visual Studio Code, open the notebook, select the `.venv` ker
 jupyter nbconvert --to notebook --execute --inplace product_design_studio.ipynb
 ```
 
-A run makes about 20 model calls. Results are saved to `outputs/live/results.json`.
+A run makes about 20 model calls and took roughly 15 minutes on `gpt-5-mini`. A course lab address may only work from inside the lab. Results are saved to `outputs/live/results.json`.
 
 ## Test without Azure
 
@@ -57,20 +57,14 @@ pip install -r requirements-dev.txt
 pytest tests
 ```
 
-The tests run the whole notebook against a local stand-in for the Azure API. They cover revision and approval, the revision limit, retry after an invalid report, tool errors and a failed agent. They say nothing about the quality of real model output. Stubbed runs are labelled in the notebook and saved to `outputs/stub/`, which Git ignores.
+The tests run the whole notebook against a local stand-in for the Azure API. They cover revision and approval, the revision limit, retry after an invalid report, tool errors, over-long answers and a failed agent. They say nothing about the quality of real model output. Stubbed runs are labelled in the notebook and saved to `outputs/stub/`, which Git ignores.
 
 ## Files
 
 | Path | Contents |
 |---|---|
 | `product_design_studio.ipynb` | The project notebook |
+| `outputs/live/results.json` | Saved results of the live run |
 | `docs/project_report.md` | Project report |
 | `docs/screenshots/` | Screenshots for submission |
 | `tests/` | Stub server and tests |
-
-## Still to do
-
-- [ ] Run the notebook on a live Azure OpenAI deployment and commit it with its outputs and `outputs/live/results.json`
-- [ ] Add five screenshots to `docs/screenshots/`: the validated output of each of the four tasks, and the complete project status
-- [ ] Complete the Results section and key insights in the project report from that run
-- [ ] Make the repository public before submitting
